@@ -15,16 +15,16 @@ export default function MatchCompareResults({ onReset, maps }: CompProps) {
         {maps.map((map) => (
           <div
             className="results__map"
-            style={{
-              background: `url(${map.imgUrl})`,
-              backgroundRepeat: "no-repeat",
-              backgroundSize: "cover",
-            }}
           >
+          <div className="results__map-image"
+              style={{
+                backgroundImage: `url(${map.imgUrl})`,
+              }}
+            />
             <h3 className="results__map-title">{map.title}</h3>
             <img
               className="results__map-mod"
-              src={`/Images/mods/${map.mods}.jpg`}
+              src={`/Images/mods/${map.mods}.png`}
               alt=""
             />
             <div className="results__scores">
@@ -32,17 +32,9 @@ export default function MatchCompareResults({ onReset, maps }: CompProps) {
                 {map.score1.toLocaleString()}
               </p>
               <p
-                className="results__score-field results__diff"
-                style={{
-                  backgroundColor:
-                    map.diff < 0
-                      ? "#ff4444"
-                      : map.diff > 0
-                      ? "lightgreen"
-                      : "orange",
-                }}
+                className={`results__score-field results__diff results__diff--${map.diff < 0 ? "lower" : map.diff > 0 ? "higher" : "equal"}`}
               >
-                {map.diff.toLocaleString()}
+                {map.diff.toLocaleString().replace("-", "")}
               </p>
               <p className="results__score-field results__score2">
                 {map.score2.toLocaleString()}
