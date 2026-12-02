@@ -21,7 +21,15 @@ export default function MatchCompareResults({ onReset, maps }: CompProps) {
                 backgroundImage: `url(${map.imgUrl})`,
               }}
             />
-            <h3 className="results__map-title">{map.title}</h3>
+            <h3 className="results__map-title">
+              <a
+                href={`https://osu.ppy.sh/beatmaps/${map.beatmap_id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {map.title}
+              </a>
+            </h3>
             <img
               className="results__map-mod"
               src={`/Images/mods/${map.mods}.png`}
