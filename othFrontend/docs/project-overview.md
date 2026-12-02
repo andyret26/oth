@@ -34,7 +34,7 @@ This repository contains the **Oth! (osu! Tournament History)** web frontend. It
 
 ### Screens
 
-Page-level components are in `src/pages/`; screen-specific styles generally sit beside the component.
+Page-level components are in `src/pages/`; screen-specific styles generally sit beside the component. Styling is authored in CSS/SCSS: global rules live in `src/index.css`, and page or component styles generally sit beside their source.
 
 | Area | Files | Route |
 | --- | --- | --- |
@@ -83,4 +83,4 @@ The root package is managed with pnpm. The scripts currently defined in `package
 
 Auth0 configuration uses the `VITE_AUTH_DOMAIN` and `VITE_AUTH_CLIENT_ID` environment variables; see [`README.md`](../README.md). The API base URL is selected in `src/services/othApiService.ts`: development uses `http://localhost:5110/api/v1`, and production uses `https://osu-th-api.azurewebsites.net/api/v1`.
 
-Other root configuration files include `tailwind.config.js`, `postcss.config.js`, `tsconfig.json`, `tsconfig.node.json`, `cypress.config.ts`, and `vercel.json` (SPA route rewrites for deployment).
+Other root configuration files include `postcss.config.js` (Autoprefixer), `tsconfig.json`, `tsconfig.node.json`, `cypress.config.ts`, and `vercel.json` (SPA route rewrites for deployment).

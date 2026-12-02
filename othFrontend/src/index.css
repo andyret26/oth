@@ -120,3 +120,21 @@ button:focus {
   color: var(--text-color2);
   letter-spacing: 3px;
 }
+
+.error-page {
+  padding-top: 5rem;
+  text-align: center;
+}
+
+.error-page__code {
+  margin: 0;
+  color: #dc2626;
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.error-page__title {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
