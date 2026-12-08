@@ -19,8 +19,14 @@ export default function AuthSessionMonitor() {
       void logout({
         logoutParams: { returnTo: window.location.origin },
       }).catch((error: unknown) => {
-        logoutStarted.current = false
-        console.error("Failed to log out after an expired session.", error)
+        console.error("Failed to redirect after an expired session.", error)
+        void logout({ openUrl: false }).catch((fallbackError: unknown) => {
+          logoutStarted.current = false
+          console.error(
+            "Failed to clear authentication after an expired session.",
+            fallbackError
+          )
+        })
       })
     }
 
