@@ -21,6 +21,23 @@ const apiclient = axios.create({
   baseURL: OTH_API_URL,
 })
 
+export const AUTH_SESSION_EXPIRED_EVENT = "oth:auth-session-expired"
+
+apiclient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (
+      isAxiosError(error) &&
+      error.response?.status === 401 &&
+      error.config?.headers?.get("Authorization")
+    ) {
+      window.dispatchEvent(new Event(AUTH_SESSION_EXPIRED_EVENT))
+    }
+
+    return Promise.reject(error)
+  }
+)
+
 
 
 export async function AddPlayerAsync(id: number, token: string): Promise<void> {
