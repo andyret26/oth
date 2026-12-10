@@ -34,8 +34,22 @@ function visitAsCreator(historyPlayerId: number) {
         sub,
         exp: expiresAt,
       };
+      const decodedToken = {
+        user: { sub, name: "Creator" },
+        claims: {
+          ...claims,
+          iss: `https://${auth0Domain}/`,
+        },
+      };
 
-      win.localStorage.setItem(
+      win.sessionStorage.setItem(
+        `@@auth0spajs@@::${clientId}::@@user@@`,
+        JSON.stringify({
+          id_token: claims.__raw,
+          decodedToken,
+        })
+      );
+      win.sessionStorage.setItem(
         `@@auth0spajs@@::${clientId}::default::openid profile email`,
         JSON.stringify({
           body: {
@@ -45,13 +59,7 @@ function visitAsCreator(historyPlayerId: number) {
             client_id: clientId,
             audience: "default",
             expires_in: 3600,
-            decodedToken: {
-              user: { sub, name: "Creator" },
-              claims: {
-                ...claims,
-                iss: `https://${auth0Domain}/`,
-              },
-            },
+            decodedToken,
           },
           expiresAt,
         })
@@ -62,6 +70,7 @@ function visitAsCreator(historyPlayerId: number) {
 
 describe("creator tournament deletion", () => {
   beforeEach(() => {
+    cy.intercept("GET", "**/api/v1/player/min", []).as("getPlayers");
     cy.intercept("GET", "**/api/v1/tournament/player/*", [tournament]).as(
       "getHistory"
     );
@@ -137,5 +146,23 @@ describe("creator tournament deletion", () => {
     cy.contains("Could not delete tournament. Please try again.").should(
       "be.visible"
     );
+  });
+
+  it("logs out and prompts the creator to log in again after an authenticated request is rejected", () => {
+    cy.intercept("DELETE", "**/api/v1/tournament/28", {
+      statusCode: 401,
+    }).as("deleteUnauthorized");
+    cy.intercept("GET", "**/v2/logout*", (request) => {
+      request.redirect(`${Cypress.config("baseUrl")}/`, 302);
+    }).as("auth0Logout");
+    cy.on("window:confirm", () => true);
+
+    visitAsCreator(creatorId);
+    cy.wait("@getHistory");
+    cy.get('button[aria-label="Delete OHC Cup"]').click();
+
+    cy.wait("@deleteUnauthorized");
+    cy.wait("@auth0Logout");
+    cy.contains("button", "Login").should("be.visible");
   });
 });
