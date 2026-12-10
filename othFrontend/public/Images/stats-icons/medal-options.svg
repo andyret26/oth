@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="title desc" opacity="0.75">
+  <title id="title">Three first place medal icon concepts</title>
+  <desc id="desc">A classic numbered medal, laurel medal, and star medal shown side by side.</desc>
+  <defs>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#392a32"/>
+      <stop offset="1" stop-color="#2b2026"/>
+    </linearGradient>
+    <linearGradient id="medalGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d79b62"/>
+      <stop offset="1" stop-color="#98603d"/>
+    </linearGradient>
+    <g id="laurelHalf" fill="none" stroke="#b47b65" stroke-width="3" stroke-linecap="round">
+      <path d="M-17 19c-4-8-5-17-3-27 2-9 7-17 14-23"/>
+      <path d="M-18 11c-7 1-11-1-14-7 7-1 12 1 14 7Zm1-11c-7 0-11-3-13-9 7 0 11 3 13 9Zm4-10c-6-2-9-6-9-12 6 2 9 6 9 12Zm6-9c-4-4-5-9-2-14 4 4 5 9 2 14Z" fill="#b47b65" fill-opacity="0.75" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="960" height="300" rx="24" fill="#1f181c"/>
+  <g font-family="Comfortaa, Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(18 18)">
+      <rect width="296" height="264" rx="20" fill="url(#cardGlow)" stroke="#684454" stroke-opacity="0.75"/>
+      <rect width="4" height="264" rx="2" fill="#ec5ca6"/>
+      <g transform="translate(148 104)">
+        <path d="M-21-43h15L0-27l6-16h15L9-5H-9l-12-38Zm42 0h15L24-5H6l-3-10 18-28Z" fill="#9b5d7c" opacity="0.75"/>
+        <circle cy="9" r="31" fill="url(#medalGold)"/>
+        <circle cy="9" r="24" fill="#a05d7d"/>
+        <circle cy="9" r="20" fill="none" stroke="#e7bd7a" stroke-width="2" opacity="0.75"/>
+        <text y="20" fill="#f5e6cd" font-family="Georgia, serif" font-size="31" font-weight="700">1</text>
+      </g>
+      <text x="148" y="229" fill="#f5edf1" font-size="16" font-weight="700">1. Classic medal</text>
+      <text x="148" y="252" fill="#b9a9b1" font-size="12">Simple round badge + 1</text>
+    </g>
+
+    <g transform="translate(332 18)">
+      <rect width="296" height="264" rx="20" fill="url(#cardGlow)" stroke="#684454" stroke-opacity="0.75"/>
+      <rect width="4" height="264" rx="2" fill="#ec5ca6"/>
+      <g transform="translate(148 104)">
+        <path d="m-23-39 18 8L0-16l5-15 18-8-8 34H-15l-8-34Z" fill="#9b5d7c" opacity="0.75"/>
+        <circle cy="7" r="30" fill="#9b5d7c" opacity="0.75" stroke="#c384a1" stroke-width="3"/>
+        <circle cy="7" r="22" fill="none" stroke="#d5a67a" stroke-width="2" opacity="0.75"/>
+        <g transform="translate(0 8) scale(.74)"><use href="#laurelHalf"/><use href="#laurelHalf" transform="scale(-1 1)"/></g>
+        <text y="16" fill="#f1d19e" font-family="Georgia, serif" font-size="24" font-weight="700">1</text>
+      </g>
+      <text x="148" y="229" fill="#f5edf1" font-size="16" font-weight="700">2. Laurel medal</text>
+      <text x="148" y="252" fill="#b9a9b1" font-size="12">Winnerâ€™s wreath + number</text>
+    </g>
+
+    <g transform="translate(646 18)">
+      <rect width="296" height="264" rx="20" fill="url(#cardGlow)" stroke="#684454" stroke-opacity="0.75"/>
+      <rect width="4" height="264" rx="2" fill="#ec5ca6"/>
+      <g transform="translate(148 104)">
+        <path d="M-20-43h13L0-24 7-43h13L9-4H-9l-11-39Zm-7 38h15l10 16 10-16h15L9 24H-9L-27-5Z" fill="url(#medalGold)"/>
+        <path d="m0-25 7 14 16 2-12 11 3 16L0 10l-14 8 3-16-12-11 16-2 7-14Z" fill="#a05d7d" stroke="#e5bd7c" stroke-width="2" stroke-linejoin="round"/>
+        <text y="6" fill="#f5e6cd" font-family="Georgia, serif" font-size="18" font-weight="700">1</text>
+      </g>
+      <text x="148" y="229" fill="#f5edf1" font-size="16" font-weight="700">3. Star medal</text>
+      <text x="148" y="252" fill="#b9a9b1" font-size="12">Starburst with a gold edge</text>
+    </g>
+  </g>
+</svg>

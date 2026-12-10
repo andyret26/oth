@@ -4,6 +4,7 @@
   --bg1: #1c1719;
   --bg2: #382e32;
   --bg3: rgb(71, 58, 63);
+  --bg4: #3d2832;
   --base-font-size: 14px;
   --base-border-radius: 5px;
   --text-color: #fff;
@@ -27,7 +28,7 @@
   --bronze-color: #cf640d;
   --boxshadow-blue: 0px 0px 10px 2px var(--osu-blue);
   --boxshadow-white: 0px 0px 5px 1px white;
-  --bg-gradient: linear-gradient(180deg, var(--bg1), var(--bg2));
+  --bg-gradient: linear-gradient(0deg, var(--bg4), var(--bg1));
   color: var(--text-color);
   font-family: "Comfortaa", sans-serif;
   font-size: var(--base-font-size);
