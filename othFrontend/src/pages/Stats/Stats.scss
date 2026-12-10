@@ -1,48 +1,369 @@
-.stats {
+.stats-page {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  font-size: 16px;
+  gap: 15px;
 
-  &__value {
-    margin-left: 10px;
-  }
-
-  &__content {
-    width: 350px;
-    background-color: var(--bg2);
-    padding: 20px;
-    border-radius: var(--base-border-radius);
-  }
-
-  &__placement {
-    display: flex;
-    justify-content: center;
-    gap: 50px;
-  }
-
-  &__rate {
+  &__header {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto 31px;
   }
 
-  &__podium {
-    p {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+  &__range {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 240px;
+    height: 40px;
+    box-sizing: border-box;
+
+    img {
+      display: block;
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+    }
+
+    .select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .select__field {
+      width: 100%;
+      margin-top: 0;
     }
   }
 
-  &__1st {
-    color: var(--gold-color);
+  &__content {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
   }
-  &__2nd {
-    color: var(--silver-color);
+
+  &__featured {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
   }
-  &__3rd {
-    color: var(--bronze-color);
+
+  &__divider {
+    height: 1px;
+    margin: 15px 0 51px;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: 1.08fr 1.3fr 0.8fr 0.76fr 0.66fr;
+    gap: 26px;
+  }
+
+  &__message {
+    width: min(100%, 500px);
+    margin: 60px auto;
+    padding: 32px;
+    border-radius: 18px;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+.stat-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+  border-left: 4px solid var(--card-accent, var(--osu-pink));
+  border-radius: 19px;
+  background: linear-gradient(90deg, var(--bg4), var(--bg1));
+
+  &--featured {
+    min-height: 190px;
+    padding: 28px 40px;
+  }
+
+  &--top-three {
+    --card-accent: var(--osu-pink);
+    min-height: 184px;
+    align-items: center;
+    padding: 24px 28px;
+  }
+
+  &--podium {
+    --card-accent: var(--gold-color);
+    min-height: 184px;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+
+  &--average {
+    --card-accent: var(--osu-pink);
+    min-height: 184px;
+    padding: 32px 22px 20px;
+  }
+
+  &--players {
+    --card-accent: var(--osu-blue);
+    min-height: 184px;
+    padding: 25px 22px 20px;
+  }
+
+  &--countries {
+    --card-accent: var(--osu-blue);
+    min-height: 184px;
+    padding: 32px 22px 20px;
+  }
+
+  &__copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+
+    h2 {
+      max-width: 220px;
+      margin: 0 0 15px;
+      color: #c9bfc5;
+      font-size: clamp(12px, 0.8vw, 17px);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    &--rate h2 {
+      margin-bottom: 9px;
+    }
+  }
+
+  &__value {
+    margin: 0;
+    color: #faf8f9;
+    font-size: clamp(25px, 2.4vw, 46px);
+    font-weight: 300;
+    letter-spacing: -2px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    right: 32px;
+    width: 108px;
+    height: 108px;
+    object-fit: contain;
+    color: rgba(130, 71, 98, 0.34);
+    stroke-width: 1.8;
+    transform: translateY(-50%);
+  }
+
+  &__icon {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+  }
+
+  &--average &__icon {
+    opacity: 0.68;
+  }
+
+  &--countries &__icon {
+    opacity: 0.9;
+  }
+
+  &--top-three &__copy {
+    width: 100%;
+  }
+
+  &--top-three &__value {
+    margin-top: 20px;
+    font-size: clamp(23px, 2.1vw, 36px);
+  }
+}
+
+.stats__progress {
+  width: 100%;
+  height: 15px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(112, 83, 98, 0.44);
+
+  span {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e94c9b, #f15ea7);
+    box-shadow: 0 0 12px rgba(241, 94, 167, 0.2);
+  }
+}
+
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  max-width: 320px;
+  padding-top: 20px;
+
+  &__place {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__label {
+    margin-bottom: 8px;
+    font-size: clamp(11px, 0.8vw, 15px);
+    font-weight: 600;
+  }
+
+  &__block {
+    display: grid;
+    width: 100%;
+    min-height: 72px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 12px 12px 5px 5px;
+    color: #fff;
+    font-size: clamp(15px, 1.5vw, 24px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25), inset 0 1px rgba(255, 255, 255, 0.4);
+  }
+
+  &__place--second {
+    color: #d9d3da;
+    .podium__block {
+      background: linear-gradient(150deg, #a49ba9, #665d68 75%);
+    }
+  }
+
+  &__place--first {
+    color: #ffd866;
+    .podium__block {
+      min-height: 100px;
+      background: linear-gradient(150deg, #f7c267, #b67a32 72%);
+      box-shadow: 0 10px 28px rgba(222, 155, 57, 0.2), inset 0 1px rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  &__place--third {
+    color: #ef9a64;
+    .podium__block {
+      background: linear-gradient(150deg, #d78247, #88461f 75%);
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .stats-page {
+    &__details {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .stat-card {
+    &--top-three,
+    &--podium {
+      grid-column: span 3;
+    }
+    &--average,
+    &--players,
+    &--countries {
+      grid-column: span 2;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .stats-page {
+    padding: 30px 18px 50px;
+
+    &__header {
+      margin-bottom: 27px;
+    }
+
+    &__title {
+      margin-bottom: 14px;
+    }
+
+    &__range {
+      min-width: 205px;
+      height: 40px;
+      font-size: 14px;
+    }
+
+    &__featured {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    &__divider {
+      margin: 31px 0;
+    }
+
+    &__details {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  .stat-card {
+    &--featured {
+      min-height: 155px;
+      padding: 21px 24px;
+    }
+
+    &--top-three,
+    &--podium {
+      grid-column: span 2;
+      min-height: 160px;
+    }
+
+    &--average,
+    &--players,
+    &--countries {
+      grid-column: span 1;
+      min-height: 155px;
+      padding: 18px 16px;
+    }
+
+    &--top-three {
+      padding: 22px 24px;
+    }
+
+    &__watermark {
+      right: 22px;
+      width: 80px;
+      height: 80px;
+    }
+
+    &__icon {
+      right: 12px;
+      bottom: 12px;
+      width: 32px;
+      height: 32px;
+    }
+
+    &__copy h2 {
+      font-size: 12px;
+    }
+
+    &__value {
+      font-size: clamp(25px, 7vw, 34px);
+    }
+  }
+
+  .stats__progress {
+    height: 11px;
   }
 }

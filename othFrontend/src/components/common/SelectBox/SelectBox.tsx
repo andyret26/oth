@@ -3,6 +3,7 @@ import "./SelectBox.scss"
 
 interface Props {
   label?: string
+  ariaLabel?: string
   id: string
   options: Options[] | string[]
   onChange: (value: string) => void
@@ -13,7 +14,7 @@ interface Options {
   value: string
 }
 
-function SelectBox({ options, onChange, id, label }: Props) {
+function SelectBox({ options, onChange, id, label, ariaLabel }: Props) {
   const [currentValue, setCurrentValue] = useState<string>()
 
   const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -27,25 +28,29 @@ function SelectBox({ options, onChange, id, label }: Props) {
           {label}
         </label>
       ) : null}
-      <select
-        id={id}
-        className="select__field"
-        onChange={handleChange}
-        value={currentValue}
-        style={{ height: "40px" }}
-      >
-        {options.every((item) => typeof item === "string")
-          ? options.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))
-          : options.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-      </select>
+      <div className="select__control">
+        <select
+          id={id}
+          aria-label={ariaLabel}
+          className="select__field"
+          onChange={handleChange}
+          value={currentValue}
+          style={{ height: "40px" }}
+        >
+          {options.every((item) => typeof item === "string")
+            ? options.map((o) => (
+                <option key={o} value={o}>
+                  {o}
+                </option>
+              ))
+            : options.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+        </select>
+        <span className="select__arrow" aria-hidden="true" />
+      </div>
     </div>
   )
 }
